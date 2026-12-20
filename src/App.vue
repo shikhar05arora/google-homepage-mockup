@@ -1,29 +1,26 @@
 <script setup>
 import { ref } from 'vue'
-import logo_color from './assets/google-logo.png'
-import logo_white from './assets/google-logo-white.png'
+import logoColor from './assets/google-logo.png'
+import logoWhite from './assets/google-logo-white.png'
 
-// ref() makes a variable that Vue keeps an eye on.
-// To read or change it in the script we use .value (like a Python attribute)
-const search_text = ref('')
-const is_dark = ref(false)
-const show_settings = ref(false)
+// ref makes the variable reactive, need .value in the script
+const searchText = ref('')
+const isDark = ref(false)
+const showSettings = ref(false)
 
-// Opens the settings menu if it is closed, closes it if it is open
-function toggle_settings() {
-  show_settings.value = !show_settings.value
+function toggleSettings() {
+  showSettings.value = !showSettings.value
 }
 
-// Switches between light and dark, then closes the menu
-function toggle_theme() {
-  is_dark.value = !is_dark.value
-  show_settings.value = false
+function toggleTheme() {
+  isDark.value = !isDark.value
+  showSettings.value = false   // close the menu after
 }
 </script>
 
 <template>
-  <!-- When is_dark is true the page gets an extra class called "dark" -->
-  <div class="page" :class="{ dark: is_dark }">
+  <!-- dark class gets added when isDark is true -->
+  <div class="page" :class="{ dark: isDark }">
     <!-- Top bar -->
     <header class="top-bar">
       <a href="https://mail.google.com" class="top-link">Gmail</a>
@@ -52,8 +49,7 @@ function toggle_theme() {
 
     <!-- Logo and search -->
     <main class="main">
-      <!-- white logo in dark mode, colored logo in light mode -->
-      <img class="logo" :src="is_dark ? logo_white : logo_color" alt="Google" />
+      <img class="logo" :src="isDark ? logoWhite : logoColor" alt="Google" />
 
       <form class="search-form" @submit.prevent>
         <div class="search-bar">
@@ -64,7 +60,7 @@ function toggle_theme() {
           <input
             class="search-input"
             type="text"
-            v-model="search_text"
+            v-model="searchText"
             title="Search"
             aria-label="Search"
             autocomplete="off"
@@ -111,12 +107,11 @@ function toggle_theme() {
           <a href="https://policies.google.com/terms">Terms</a>
 
           <div class="settings-wrapper">
-            <a href="#" @click.prevent="toggle_settings">Settings</a>
+            <a href="#" @click.prevent="toggleSettings">Settings</a>
 
-            <!-- v-if only shows this menu while show_settings is true -->
-            <div class="settings-menu" v-if="show_settings">
-              <button class="settings-item" @click="toggle_theme">
-                Dark theme: {{ is_dark ? 'On' : 'Off' }}
+            <div class="settings-menu" v-if="showSettings">
+              <button class="settings-item" @click="toggleTheme">
+                Dark theme: {{ isDark ? 'On' : 'Off' }}
               </button>
             </div>
           </div>

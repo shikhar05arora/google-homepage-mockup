@@ -1,4 +1,3 @@
-/* ---------- Basic reset ---------- */
 * {
   box-sizing: border-box;
 }
@@ -17,58 +16,17 @@ button {
   cursor: pointer;
 }
 
-/* ---------- Colors (light mode is the default) ---------- */
-.page {
-  --background: #ffffff;
-  --text: #202124;
-  --muted-text: #70757a;
-  --icon: #5f6368;
-  --search-bg: #ffffff;
-  --search-border: #dfe1e5;
-  --search-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
-  --button-bg: #f8f9fa;
-  --button-text: #3c4043;
-  --button-hover-border: #dadce0;
-  --button-hover-text: #202124;
-  --link: #1a0dab;
-  --footer-bg: #f2f2f2;
-  --footer-line: #dadce0;
-  --menu-bg: #ffffff;
-  --hover-circle: rgba(60, 64, 67, 0.08);
-  --profile-bg: #dadce0;
-}
-
-/* Dark mode: the same names with different colors */
-.page.dark {
-  --background: #202124;
-  --text: #e8eaed;
-  --muted-text: #9aa0a6;
-  --icon: #9aa0a6;
-  --search-bg: #303134;
-  --search-border: #5f6368;
-  --search-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
-  --button-bg: #303134;
-  --button-text: #e8eaed;
-  --button-hover-border: #5f6368;
-  --button-hover-text: #ffffff;
-  --link: #8ab4f8;
-  --footer-bg: #171717;
-  --footer-line: #3c4043;
-  --menu-bg: #303134;
-  --hover-circle: rgba(232, 234, 237, 0.1);
-  --profile-bg: #5f6368;
-}
-
-/* ---------- Page layout ---------- */
 .page {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--background);
-  color: var(--text);
+  background-color: white;
+  color: #202124;
 }
 
-/* ---------- Top bar ---------- */
+
+/* top bar */
+
 .top-bar {
   height: 60px;
   padding: 0 16px 0 6px;
@@ -78,7 +36,7 @@ button {
 }
 
 .top-link {
-  color: var(--text);
+  color: #202124;
   font-size: 13px;
   padding: 7px 10px;
   margin-right: 2px;
@@ -99,13 +57,13 @@ button {
 }
 
 .icon-button:hover {
-  background-color: var(--hover-circle);
+  background-color: #f1f3f4;
 }
 
 .apps-icon {
   width: 24px;
   height: 24px;
-  fill: var(--icon);
+  fill: #5f6368;
 }
 
 .profile-button {
@@ -115,17 +73,19 @@ button {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background-color: var(--profile-bg);
+  background-color: #dadce0;
   overflow: hidden;
 }
 
 .profile-button svg {
   width: 30px;
   height: 30px;
-  fill: var(--icon);
+  fill: #5f6368;
 }
 
-/* ---------- Logo and search ---------- */
+
+/* logo and search bar */
+
 .main {
   flex: 1;
   display: flex;
@@ -151,15 +111,14 @@ button {
   padding: 0 8px 0 14px;
   display: flex;
   align-items: center;
-  background-color: var(--search-bg);
-  border: 1px solid var(--search-border);
+  background-color: white;
+  border: 1px solid #dfe1e5;
   border-radius: 24px;
 }
 
-.search-bar:hover,
-.search-bar:focus-within {
+.search-bar:hover {
   border-color: transparent;
-  box-shadow: var(--search-shadow);
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
 }
 
 .search-icon {
@@ -167,7 +126,6 @@ button {
   height: 20px;
   margin-right: 13px;
   fill: #9aa0a6;
-  flex-shrink: 0;
 }
 
 .search-input {
@@ -177,8 +135,7 @@ button {
   border: none;
   outline: none;
   background: transparent;
-  color: var(--text);
-  font-family: inherit;
+  color: #202124;
   font-size: 16px;
 }
 
@@ -189,20 +146,19 @@ button {
   border: none;
   border-radius: 50%;
   background: transparent;
-  flex-shrink: 0;
 }
 
 .search-tool:hover {
-  background-color: var(--hover-circle);
+  background-color: #f1f3f4;
 }
 
 .search-tool svg {
   width: 24px;
   height: 24px;
-  fill: var(--icon);
+  fill: #5f6368;
 }
 
-/* ---------- Search buttons ---------- */
+/* buttons under the search bar */
 .buttons {
   margin-top: 29px;
   display: flex;
@@ -213,49 +169,45 @@ button {
   height: 36px;
   margin: 0 4px;
   padding: 0 16px;
-  background-color: var(--button-bg);
-  border: 1px solid var(--button-bg);
+  background-color: #f8f9fa;
+  border: 1px solid #f8f9fa;
   border-radius: 4px;
-  color: var(--button-text);
+  color: #3c4043;
   font-size: 14px;
 }
 
 .search-button:hover {
-  border-color: var(--button-hover-border);
+  border-color: #dadce0;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
-  color: var(--button-hover-text);
+  color: #202124;
 }
 
-.search-button:focus-visible {
-  outline: 2px solid #4285f4;
-}
-
-/* ---------- Languages ---------- */
 .languages {
   margin: 28px 0 0;
   font-size: 13px;
-  color: var(--text);
 }
 
 .languages a {
   margin-left: 4px;
-  color: var(--link);
+  color: #1a0dab;
 }
 
 .languages a:hover {
   text-decoration: underline;
 }
 
-/* ---------- Footer ---------- */
+
+/* footer */
+
 .footer {
-  background-color: var(--footer-bg);
+  background-color: #f2f2f2;
   font-size: 14px;
 }
 
 .footer-country {
   padding: 15px 30px;
-  border-bottom: 1px solid var(--footer-line);
-  color: var(--muted-text);
+  border-bottom: 1px solid #dadce0;
+  color: #70757a;
   font-size: 15px;
 }
 
@@ -274,14 +226,14 @@ button {
 .footer-group a {
   display: block;
   padding: 15px;
-  color: var(--muted-text);
+  color: #70757a;
 }
 
 .footer-group a:hover {
   text-decoration: underline;
 }
 
-/* ---------- Settings menu ---------- */
+/* settings menu */
 .settings-wrapper {
   position: relative;
 }
@@ -292,7 +244,7 @@ button {
   bottom: 100%;
   width: 190px;
   padding: 8px 0;
-  background-color: var(--menu-bg);
+  background-color: white;
   border-radius: 8px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
   z-index: 10;
@@ -303,16 +255,96 @@ button {
   padding: 10px 20px;
   border: none;
   background: transparent;
-  color: var(--text);
+  color: #202124;
   font-size: 14px;
   text-align: left;
 }
 
 .settings-item:hover {
-  background-color: var(--hover-circle);
+  background-color: #f1f3f4;
 }
 
-/* ---------- Small screens ---------- */
+
+/* dark mode */
+
+.dark {
+  background-color: #202124;
+  color: #e8eaed;
+}
+
+.dark .top-link {
+  color: #e8eaed;
+}
+
+.dark .icon-button:hover,
+.dark .search-tool:hover,
+.dark .settings-item:hover {
+  background-color: #3c4043;
+}
+
+.dark .apps-icon,
+.dark .search-tool svg,
+.dark .profile-button svg {
+  fill: #9aa0a6;
+}
+
+.dark .profile-button {
+  background-color: #5f6368;
+}
+
+.dark .search-bar {
+  background-color: #303134;
+  border-color: #5f6368;
+}
+
+.dark .search-bar:hover {
+  border-color: transparent;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.dark .search-input {
+  color: #e8eaed;
+}
+
+.dark .search-button {
+  background-color: #303134;
+  border-color: #303134;
+  color: #e8eaed;
+}
+
+.dark .search-button:hover {
+  border-color: #5f6368;
+  color: white;
+}
+
+.dark .languages a {
+  color: #8ab4f8;
+}
+
+.dark .footer {
+  background-color: #171717;
+}
+
+.dark .footer-country {
+  border-bottom-color: #3c4043;
+  color: #9aa0a6;
+}
+
+.dark .footer-group a {
+  color: #9aa0a6;
+}
+
+.dark .settings-menu {
+  background-color: #303134;
+}
+
+.dark .settings-item {
+  color: #e8eaed;
+}
+
+
+/* phones */
+
 @media (max-width: 600px) {
   .top-link {
     display: none;
